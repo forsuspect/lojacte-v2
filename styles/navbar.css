@@ -1,0 +1,179 @@
+/* Estilos da Navbar e Ícones de Login */
+
+/* Ícone de Login - Desktop */
+.login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #333;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+.login-btn:hover {
+  background: rgba(139, 92, 246, 0.1);
+  color: #8b5cf6;
+}
+
+.login-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Desktop Login - Visível apenas em desktop */
+.desktop-login {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .desktop-login {
+    display: flex;
+    margin-right: 0.5rem;
+  }
+}
+
+/* Mobile Login - Visível apenas no menu mobile */
+.mobile-login {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  width: 100%;
+}
+
+.mobile-login .login-text {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  .nav-login-item {
+    display: none;
+  }
+}
+
+/* Estilo quando usuário está logado */
+.login-btn.logged-in {
+  position: relative;
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.login-btn.logged-in::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 10px;
+  height: 10px;
+  background: #10b981;
+  border: 2px solid white;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.login-btn.logged-in svg {
+  stroke: #8b5cf6;
+}
+
+.login-btn.logged-in:hover {
+  background: rgba(139, 92, 246, 0.2);
+}
+
+/* Dropdown do usuário logado */
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 0.5rem;
+  min-width: 200px;
+  display: none;
+  z-index: 1000;
+}
+
+.user-dropdown.active {
+  display: block;
+}
+
+.user-dropdown-header {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 0.5rem;
+}
+
+.user-dropdown-name {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.user-dropdown-email {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+.user-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  color: #333;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.user-dropdown-item:hover {
+  background: #f3f4f6;
+}
+
+.user-dropdown-item svg {
+  width: 18px;
+  height: 18px;
+  stroke: #6b7280;
+}
+
+.user-dropdown-item.logout {
+  color: #ef4444;
+}
+
+.user-dropdown-item.logout svg {
+  stroke: #ef4444;
+}
+
+/* Ajustes para o header existente */
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Garantir que os ícones fiquem alinhados */
+.desktop-login,
+.desktop-cart {
+  flex-shrink: 0;
+}

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTE - Kimonos de Jiu-Jitsu</title>
+    <!-- Importando arquivos CSS separados -->
+    <link rel="stylesheet" href="../styles/global.css">
+    <link rel="stylesheet" href="../styles/index.css">
+    <!-- Adicionando CSS da navbar -->
+    <link rel="stylesheet" href="../styles/navbar.css">
+</head>
+<body>
+    <!-- Modal de Promoção -->
+  <div id="promoModal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="close-btn" id="closeModal" aria-label="Fechar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      
+      <div class="modal-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+      </div>
+      
+      <h2 class="modal-title">Ganhe 15% de Desconto!</h2>
+      <p class="modal-description">
+        Cadastre seu email e receba ofertas exclusivas e promoções especiais direto na sua caixa de entrada.
+      </p>
+      
+      <form id="emailForm" class="email-form">
+        <div class="input-wrapper">
+          <input 
+            type="email" 
+            id="emailInput" 
+            placeholder="seu@email.com" 
+            required
+            aria-label="Email"
+          >
+          <button type="submit" class="submit-btn">
+            Quero o Desconto
+          </button>
+        </div>
+        <p class="form-note">Ao cadastrar, você concorda em receber emails promocionais. Você pode cancelar a qualquer momento.</p>
+      </form>
+      
+      <div id="successMessage" class="success-message">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>Email cadastrado com sucesso!</span>
+      </div>
+    </div>
+  </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>CTE</h1>
+                </div>
+                <!-- Reorganizando ordem dos elementos para mobile -->
+                <button class="menu-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#produtos">Produtos</a></li>
+                        <li><a href="#rashguards">Rash Guards</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                        <!-- Adicionando ícone de login no menu mobile -->
+                        <li class="nav-login-item">
+                            <a href="./user/loginuser.html" class="login-btn mobile-login" id="mobileLoginBtn" aria-label="Login">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                <span class="login-text">Login</span>
+                            </a>
+                        </li>
+                        <!-- Adicionando botão do carrinho dentro do menu apenas para mobile -->
+                        <li class="nav-cart-item">
+                            <button class="cart-btn mobile-cart" id="mobileCartBtn" aria-label="Carrinho de compras">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 2L7 6H3L6 20H18L21 6H17L15 2H9Z"/>
+                                    <circle cx="9" cy="21" r="1"/>
+                                    <circle cx="15" cy="21" r="1"/>
+                                </svg>
+                                <span class="cart-count" id="mobileCartCount">0</span>
+                                <span class="cart-text">Carrinho</span>
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+                <!-- Adicionando ícone de login para desktop antes do carrinho -->
+                <a href="./user/loginuser.html" class="login-btn desktop-login" id="desktopLoginBtn" aria-label="Login">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+                <!-- Adicionando botão do carrinho separado para desktop -->
+                <button class="cart-btn desktop-cart" id="desktopCartBtn" aria-label="Carrinho de compras">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 2L7 6H3L6 20H18L21 6H17L15 2H9Z"/>
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="15" cy="21" r="1"/>
+                    </svg>
+                    <span class="cart-count" id="desktopCartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">Tradição e qualidade em cada fibra</h2>
+                <p class="hero-subtitle">Kimonos premium para atletas que buscam excelência no tatame</p>
+                <a href="#produtos" class="btn btn-primary">Explorar Coleção</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="produtos">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nossa Coleção</h2>
+                <p class="section-subtitle">Kimonos desenvolvidos para performance e durabilidade</p>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Rash Guards Section -->
+    <section class="rashguards" id="rashguards">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Rash Guards</h2>
+                <p class="section-subtitle">Proteção e performance para seu treino</p>
+            </div>
+
+            <div class="products-grid" id="rashguardsGrid">
+                <!-- Rash guards will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="sobre">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Compromisso com a excelência</h2>
+                    <p>Na CTE, cada kimono é cuidadosamente selecionado para atender aos mais altos padrões de qualidade. Trabalhamos com os melhores fabricantes para garantir que você tenha o equipamento ideal para sua jornada no jiu-jitsu.</p>
+                    <p>Nossos kimonos são testados por atletas profissionais e atendem às regulamentações das principais federações.</p>
+                </div>
+                <div class="about-image">
+                    <!-- Melhorando imagem placeholder -->
+                    <img src="img/about-training.jpg" alt="Treino de Jiu-Jitsu">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-item">
+                        <h4>Endereço</h4>
+                        <p>Rua das Artes Marciais, 123<br>São Paulo - SP</p>
+                    </div>
+                    <div class="footer-item">
+                        <h4>Telefone</h4>
+                        <p>(11) 98765-4321</p>
+                    </div>
+                    <div class="footer-item">
+                        <h4>Email</h4>
+                        <p>contato@dojoelite.com.br</p>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 CTE. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h2>Seu Carrinho</h2>
+                <button class="close-btn" id="closeCart">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be dynamically inserted here -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">R$ 0,00</span>
+                </div>
+                <button class="btn btn-primary btn-block" id="checkoutBtn">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <!-- Adicionando script da navbar -->
+    <script src="../js/navbar.js"></script>
+</body>
+</html>

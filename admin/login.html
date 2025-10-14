@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Administrativo - CTE</title>
+    <link rel="stylesheet" href="../styles/auth.css">
+    <style>
+        .admin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .admin-badge svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .admin-info {
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div style="text-align: center;">
+                    <div class="admin-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        Área Administrativa
+                    </div>
+                </div>
+                <h1>Login de Administrador</h1>
+                <p>Acesse o painel de controle da CTE</p>
+            </div>
+
+            <div class="admin-info">
+                <strong>Credenciais padrão:</strong><br>
+                Email: admin@cte.com<br>
+                Senha: admin123
+            </div>
+
+            <form id="adminLoginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="adminEmail">Email</label>
+                    <input 
+                        type="email" 
+                        id="adminEmail" 
+                        required 
+                        placeholder="admin@cte.com"
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="adminPassword">Senha</label>
+                    <input 
+                        type="password" 
+                        id="adminPassword" 
+                        required 
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <div id="adminLoginError" class="error-message"></div>
+
+                <button type="submit" class="btn-primary">
+                    Entrar como Admin
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <a href="../index.html">← Voltar para a loja</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div id="authLoadingModal" class="auth-loading-modal">
+        <div class="auth-loading-card">
+            <div class="auth-loading-spinner"></div>
+            <h3 id="authLoadingText">Autenticando...</h3>
+            <p id="authLoadingSubtext">Por favor, aguarde</p>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script>
+        // Admin login specific logic
+        document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            console.log('[v0] Formulário de login admin submetido');
+            
+            const email = document.getElementById('adminEmail').value.trim();
+            const password = document.getElementById('adminPassword').value;
+            const errorDiv = document.getElementById('adminLoginError');
+            const loadingModal = document.getElementById('authLoadingModal');
+            const loadingCard = document.querySelector('.auth-loading-card');
+            const loadingText = document.getElementById('authLoadingText');
+            const loadingSubtext = document.getElementById('authLoadingSubtext');
+            
+            console.log('[v0] Email:', email);
+            console.log('[v0] Elementos encontrados:', {
+                errorDiv: !!errorDiv,
+                loadingModal: !!loadingModal,
+                loadingCard: !!loadingCard
+            });
+            
+            errorDiv.textContent = '';
+            errorDiv.style.display = 'none';
+            
+            // Show loading
+            loadingModal.classList.add('active');
+            loadingCard.classList.remove('success', 'error');
+            loadingText.textContent = 'Verificando credenciais...';
+            loadingSubtext.textContent = 'Autenticando administrador';
+            
+            console.log('[v0] Modal de loading exibido');
+            
+            setTimeout(() => {
+                console.log('[v0] Chamando adminLogin...');
+                
+                // Verificar se a função existe
+                if (typeof adminLogin !== 'function') {
+                    console.error('[v0] Função adminLogin não encontrada!');
+                    loadingCard.classList.add('error');
+                    loadingText.textContent = 'Erro no sistema';
+                    loadingSubtext.textContent = 'Função de autenticação não encontrada';
+                    
+                    setTimeout(() => {
+                        loadingModal.classList.remove('active');
+                        errorDiv.textContent = 'Erro no sistema. Recarregue a página.';
+                        errorDiv.style.display = 'block';
+                    }, 2000);
+                    return;
+                }
+                
+                const result = adminLogin(email, password);
+                console.log('[v0] Resultado do login:', result);
+                
+                if (result.success) {
+                    loadingCard.classList.add('success');
+                    loadingText.textContent = 'Acesso autorizado!';
+                    loadingSubtext.textContent = 'Redirecionando para o painel...';
+                    
+                    console.log('[v0] Login bem-sucedido, redirecionando...');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'admin.html';
+                    }, 1500);
+                } else {
+                    console.log('[v0] Login falhou:', result.message);
+                    
+                    loadingCard.classList.add('error');
+                    loadingText.textContent = 'Acesso negado';
+                    loadingSubtext.textContent = result.message;
+                    
+                    setTimeout(() => {
+                        loadingModal.classList.remove('active');
+                        errorDiv.textContent = result.message;
+                        errorDiv.style.display = 'block';
+                    }, 2000);
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

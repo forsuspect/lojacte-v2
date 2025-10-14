@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produto - CTE</title>
+    <link rel="stylesheet" href="../styles/global.css">
+    <link rel="stylesheet" href="../styles/index.css">
+    <link rel="stylesheet" href="../styles/produto.css">
+</head>
+<body>
+     <!-- Header  -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><a href="../index.html" style="color: inherit; text-decoration: none;">CTE</a></h1>
+                </div>
+                <button class="menu-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../index.html#home">Início</a></li>
+                        <li><a href="../index.html#produtos">Produtos</a></li>
+                        <li><a href="../index.html#rashguards">Rash Guards</a></li>
+                        <li><a href="../index.html#sobre">Sobre</a></li>
+                        <li><a href="../index.html#contato">Contato</a></li>
+                        <li class="nav-cart-item">
+                            <button class="cart-btn mobile-cart" id="mobileCartBtn" aria-label="Carrinho de compras">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 2L7 6H3L6 20H18L21 6H17L15 2H9Z"/>
+                                    <circle cx="9" cy="21" r="1"/>
+                                    <circle cx="15" cy="21" r="1"/>
+                                </svg>
+                                <span class="cart-count" id="mobileCartCount">0</span>
+                                <span class="cart-text">Carrinho</span>
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+                <button class="cart-btn desktop-cart" id="desktopCartBtn" aria-label="Carrinho de compras">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 2L7 6H3L6 20H18L21 6H17L15 2H9Z"/>
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="15" cy="21" r="1"/>
+                    </svg>
+                    <span class="cart-count" id="desktopCartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+     <!-- Product Detail Section  -->
+    <section class="product-detail">
+        <div class="container">
+            <a href="../index.html" class="back-link">Voltar para produtos</a>
+            <div class="product-detail-content" id="productDetailContent">
+                 Product details will be dynamically inserted here 
+            </div>
+        </div>
+    </section>
+
+     <!-- Related Products Section  -->
+    <section class="related-products">
+        <div class="container">
+            <h2 class="section-title">Produtos Relacionados</h2>
+            <div class="products-grid" id="relatedProductsGrid">
+                 Related products will be dynamically inserted here 
+            </div>
+        </div>
+    </section>
+
+     <!-- Footer  -->
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-item">
+                        <h4>Endereço</h4>
+                        <p>Rua das Artes Marciais, 123<br>São Paulo - SP</p>
+                    </div>
+                    <div class="footer-item">
+                        <h4>Telefone</h4>
+                        <p>(11) 98765-4321</p>
+                    </div>
+                    <div class="footer-item">
+                        <h4>Email</h4>
+                        <p>contato@dojoelite.com.br</p>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 CTE. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+     <!-- Cart Modal  -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h2>Seu Carrinho</h2>
+                <button class="close-btn" id="closeCart">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                 Cart items will be dynamically inserted here 
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">R$ 0,00</span>
+                </div>
+                <button class="btn btn-primary btn-block" id="checkoutBtn">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/produto.js"></script>
+</body>
+</html>

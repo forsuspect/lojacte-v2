@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central de Administração - CTE</title>
+    <link rel="stylesheet" href="../styles/global.css">
+    <link rel="stylesheet" href="../styles/index.css">
+    <link rel="stylesheet" href="../styles/admin.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="admin-title">Painel Administrativo - CTE</h1>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="../index.html" class="btn-link">Voltar para Loja</a></li>
+                        <li><button class="btn btn-secondary" id="logoutBtn">Sair</button></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <div class="container">
+            <!-- Adicionando abas para alternar entre Pedidos e Usuários -->
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="orders">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 2v4m6-4v4M4 8h16M4 8v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M4 8h16"/>
+                    </svg>
+                    Pedidos
+                </button>
+                <button class="tab-btn" data-tab="users">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87m-4-12a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    Usuários
+                </button>
+            </div>
+
+            <!-- Seção de Pedidos -->
+            <div class="tab-content active" id="ordersTab">
+                <div class="admin-header">
+                    <h2>Central de Pedidos</h2>
+                    <div class="admin-stats">
+                        <div class="stat-card">
+                            <div class="stat-label">Total de Pedidos</div>
+                            <div class="stat-value" id="totalOrders">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Pedidos Pendentes</div>
+                            <div class="stat-value" id="pendingOrders">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Faturamento Total</div>
+                            <div class="stat-value" id="totalRevenue">R$ 0,00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-filters">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="pending">Pendentes</button>
+                    <button class="filter-btn" data-filter="processing">Em Processamento</button>
+                    <button class="filter-btn" data-filter="completed">Concluídos</button>
+                </div>
+
+                <div class="orders-list" id="ordersList">
+                    <!-- Orders will be rendered here -->
+                </div>
+            </div>
+
+            <!-- Nova seção de Usuários -->
+            <div class="tab-content" id="usersTab">
+                <div class="admin-header">
+                    <h2>Usuários Cadastrados</h2>
+                    <div class="admin-stats">
+                        <div class="stat-card">
+                            <div class="stat-label">Total de Usuários</div>
+                            <div class="stat-value" id="totalUsers">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Novos Hoje</div>
+                            <div class="stat-value" id="newUsersToday">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Ativos</div>
+                            <div class="stat-value" id="activeUsers">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="users-search">
+                    <input type="text" id="userSearch" placeholder="Buscar por nome ou email..." class="search-input">
+                </div>
+
+                <div class="users-table-container">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Email</th>
+                                <th>Data de Cadastro</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Users will be rendered here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state" id="emptyUsersState" style="display: none;">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87m-4-12a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    <h3>Nenhum usuário cadastrado</h3>
+                    <p>Os usuários cadastrados aparecerão aqui.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Adicionando modal moderno para visualizar detalhes do usuário -->
+    <div class="user-modal" id="userModal">
+        <div class="user-modal-overlay" onclick="closeUserModal()"></div>
+        <div class="user-modal-content">
+            <div class="user-modal-header">
+                <h3>Detalhes do Usuário</h3>
+                <button class="modal-close-btn" onclick="closeUserModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="user-modal-body">
+                <div class="user-detail-card">
+                    <div class="user-avatar">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="user-info-grid">
+                        <div class="user-info-item">
+                            <label>Nome Completo</label>
+                            <div class="user-info-value" id="modalUserName">-</div>
+                        </div>
+                        <div class="user-info-item">
+                            <label>Email</label>
+                            <div class="user-info-value" id="modalUserEmail">-</div>
+                        </div>
+                        <div class="user-info-item">
+                            <label>Senha</label>
+                            <div class="user-info-value password-field">
+                                <span id="modalUserPassword">••••••••</span>
+                                <button class="toggle-password-btn" onclick="togglePasswordVisibility()">
+                                    <svg class="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                    <svg class="eye-off-icon" style="display: none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                                        <line x1="1" y1="1" x2="23" y2="23"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="user-info-item">
+                            <label>Data de Cadastro</label>
+                            <div class="user-info-value" id="modalUserDate">-</div>
+                        </div>
+                        <div class="user-info-item">
+                            <label>Status</label>
+                            <div class="user-info-value">
+                                <span class="user-status active">Ativo</span>
+                            </div>
+                        </div>
+                        <div class="user-info-item">
+                            <label>Tipo de Conta</label>
+                            <div class="user-info-value" id="modalUserType">Usuário</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="user-modal-footer">
+                <button class="btn btn-secondary" onclick="closeUserModal()">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/admin.js"></script>
+</body>
+</html>
